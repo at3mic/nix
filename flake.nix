@@ -40,7 +40,7 @@
         {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
-          home-manager.users.at3mic.home.stateVersion = "26.05";
+          home-manager.users.at3mic.home.stateVersion = "27.05";
           home-manager.users.at3mic = {
             imports = [
               ./hosts/pc/userpkg/configuration.nix
