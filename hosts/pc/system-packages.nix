@@ -9,6 +9,9 @@
     keyd
     pciutils
     jdk25_headless
+    python3
+    python3Packages.pip
+
     kdePackages.ksshaskpass
     kdePackages.kate
 
@@ -27,6 +30,8 @@
 
   programs.nix-ld.libraries = with pkgs; [
     stdenv.cc.cc
+    icu
+    openssl
     zlib
     libx11
     libxext
