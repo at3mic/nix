@@ -27,33 +27,13 @@
       url = "github:powerofthe69/nix-gaming-edge";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-  };
-
-  outputs = { self, nixpkgs, home-manager, ... }@inputs: {
-    nixosConfigurations.pc = nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
-      specialArgs = { inherit inputs; };
-      modules = [
-        ./hosts/pc/configuration.nix
-	      home-manager.nixosModules.home-manager
-
-        {
-          home-manager.useGlobalPkgs = true;
-          home-manager.useUserPackages = true;
-          home-manager.users.at3mic.home.stateVersion = "27.05";
-          home-manager.users.at3mic = {
-            imports = [
-              ./hosts/pc/userpkg/configuration.nix
-              ./hosts/pc/userpkg/user-packages.nix
-              inputs.spicetify.homeManagerModules.spicetify
-              inputs.plasma-manager.homeModules.plasma-manager
-            ];
-
-          _module.args = { inherit inputs; };
-          
-          };
-        }
-      ];
+    flake-parts = {
+      url = "github:hercules-ci/flake-parts";
+      inputs.nixpkgs-lib.follows = "nixpkgs";
     };
+    import-tree.url = "github:denful/import-tree";
   };
+
+  outputs = inputs:
+    inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
 }
