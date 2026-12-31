@@ -19,6 +19,9 @@
         "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
         "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
       ];
+      # Ryoku's CI uses these too; prevents uncached desktop builds from OOMing.
+      max-jobs = 2;
+      cores = 2;
     };
   };
 }

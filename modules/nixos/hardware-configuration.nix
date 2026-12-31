@@ -5,7 +5,7 @@
       (modulesPath + "/installer/scan/not-detected.nix")
     ];
 
-    boot.initrd.availableKernelModules = [ "xhci_pci" "ahci" "nvme" "usbhid" "usb_storage" "sd_mod" ];
+    boot.initrd.availableKernelModules = [ "xhci_pci" "ahci" "nvme" "usbhid" "sd_mod" ];
     boot.initrd.kernelModules = [ ];
     boot.kernelModules = [ "kvm-intel" ];
     boot.extraModulePackages = [ ];
@@ -33,7 +33,11 @@
         options = [ "fmask=0077" "dmask=0077" ];
       };
 
-    swapDevices = [ ];
+    swapDevices =
+      [ { device = "/dev/disk/by-uuid/b72be28a-9251-49db-b25a-57a9a41294b3"; }
+      ];
+
+    boot.resumeDevice = "/dev/disk/by-uuid/b72be28a-9251-49db-b25a-57a9a41294b3";
 
     nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
     hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
