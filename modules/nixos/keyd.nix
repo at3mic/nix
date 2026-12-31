@@ -17,12 +17,6 @@
           # Emit an instant capslock press+release on key-down, so the stock
           # xkb "unlock happens on key release" delay never applies.
           capslock = macro(capslock)
-
-          # Modifier combos are composite layers in keyd, not `mod+key` bindings.
-          [control+shift]
-          d = playpause
-          s = nextsong
-          a = previoussong
         '';
       };
     };
