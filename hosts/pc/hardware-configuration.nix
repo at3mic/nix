@@ -14,31 +14,29 @@
   boot.extraModulePackages = [ ];
 
   fileSystems."/" =
-    { device = "/dev/disk/by-uuid/e224596b-aeb8-4865-b3a7-7c36ac060a94";
+    { device = "/dev/disk/by-uuid/0f8367cd-7147-424c-8a85-8b64006bf2b6";
       fsType = "btrfs";
     };
 
   fileSystems."/home" =
-    { device = "/dev/disk/by-uuid/e224596b-aeb8-4865-b3a7-7c36ac060a94";
+    { device = "/dev/disk/by-uuid/0f8367cd-7147-424c-8a85-8b64006bf2b6";
       fsType = "btrfs";
       options = [ "subvol=home" ];
     };
 
   fileSystems."/nix" =
-    { device = "/dev/disk/by-uuid/e224596b-aeb8-4865-b3a7-7c36ac060a94";
+    { device = "/dev/disk/by-uuid/0f8367cd-7147-424c-8a85-8b64006bf2b6";
       fsType = "btrfs";
       options = [ "subvol=nix" ];
     };
 
   fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/BB0C-92A7";
+    { device = "/dev/disk/by-uuid/594B-A6EB";
       fsType = "vfat";
       options = [ "fmask=0077" "dmask=0077" ];
     };
 
-  swapDevices =
-    [ { device = "/dev/disk/by-uuid/11272237-5714-4f92-83c3-5579734959fd"; }
-    ];
+  swapDevices = [ ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
