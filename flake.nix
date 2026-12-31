@@ -3,6 +3,10 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     cachy-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
     spicetify.url = "github:Gerg-L/spicetify-nix";
+    sunbird = {
+      url = "github:sunbird-tools/sunbird";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     llm-agents = {
       url = "github:numtide/llm-agents.nix";
       inputs.nixpkgs.follows = "nixpkgs";
