@@ -1,6 +1,6 @@
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
     cachy-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
     spicetify.url = "github:Gerg-L/spicetify-nix";
     sunbird = {
