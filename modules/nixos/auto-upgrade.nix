@@ -1,6 +1,6 @@
-{ pkgs, ... }:
+{ ... }:
 {
-  flake.modules.nixos.pc = {
+  flake.modules.nixos.pc = { config, pkgs, ... }: {
     # Automatic updates
     system.autoUpgrade = {
       enable = true;
@@ -20,7 +20,7 @@
       before = [ "nixos-upgrade.service" ];
       requiredBy = [ "nixos-upgrade.service" ];
 
-      path = with pkgs; [ coreutils git nix ];
+      path = [ pkgs.coreutils pkgs.git config.nix.package ];
 
       environment.GIT_TERMINAL_PROMPT = "0";
 
@@ -40,7 +40,7 @@
             "$@"
         }
 
-        ${pkgs.nix}/bin/nix flake update --flake /etc/nixos
+        ${config.nix.package}/bin/nix flake update --flake /etc/nixos
 
         if [ -n "$(git_ status --porcelain -- flake.lock)" ]; then
           git_ add flake.lock

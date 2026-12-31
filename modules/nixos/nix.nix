@@ -1,6 +1,9 @@
 { inputs, ... }:
 {
-  flake.modules.nixos.pc = {
+  flake.modules.nixos.pc = { pkgs, ... }: {
+    # Lix is a drop-in replacement for Nix.
+    nix.package = pkgs.lixPackageSets.stable.lix;
+
     # Allow unfree packages
     nixpkgs.config.allowUnfree = true;
 

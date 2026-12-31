@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.nixos.pc = { pkgs, ... }: {
+  flake.modules.nixos.pc = { config, ... }: {
     # Keep at most five boot menu entries.
     boot.loader.grub.configurationLimit = 5;
 
@@ -11,7 +11,7 @@
     };
 
     systemd.services.nix-gc.preStart = ''
-      ${pkgs.nix}/bin/nix-env -p /nix/var/nix/profiles/system --delete-generations +5
+      ${config.nix.package}/bin/nix-env -p /nix/var/nix/profiles/system --delete-generations +5
     '';
   };
 }
