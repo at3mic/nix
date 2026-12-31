@@ -3,6 +3,7 @@
   flake.modules.nixos.pc = { pkgs, ... }: {
     programs.nix-ld.enable = true;
 
+    # Libraries for non-Nix binaries such as Minecraft's downloaded JRE/natives.
     programs.nix-ld.libraries = with pkgs; [
       stdenv.cc.cc
       icu

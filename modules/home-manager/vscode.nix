@@ -21,9 +21,6 @@
           ms-python.vscode-python-envs
           ms-vsliveshare.vsliveshare
           sainnhe.gruvbox-material
-          ms-dotnettools.csharp
-          ms-dotnettools.csdevkit
-          ms-dotnettools.vscode-dotnet-runtime
         ] ++ [
           # Not packaged in nixpkgs — built directly from the VS Code Marketplace.
           (pkgs.vscode-utils.extensionFromVscodeMarketplace {

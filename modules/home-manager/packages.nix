@@ -9,10 +9,6 @@
       pkgs.equibop
       pkgs.vscode
       pkgs.protonup-qt
-      (with pkgs.dotnetCorePackages; combinePackages [
-        sdk_8_0
-        aspnetcore_10_0
-      ])
       (pkgs.steam.override {
         extraEnv.STEAM_EXTRA_COMPAT_TOOLS_PATHS =
           "${inputs.powerofthe69.packages.${pkgs.system}.proton-cachyos-x86_64-v3.steamcompattool}";

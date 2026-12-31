@@ -14,16 +14,6 @@
 
       kdePackages.ksshaskpass
       kdePackages.kate
-
-      libx11
-      libxext
-      libxrender
-      libxrandr
-      libxi
-      libxcursor
-      libxinerama
-      libxxf86vm
-      libxcb
     ];
   };
 }
