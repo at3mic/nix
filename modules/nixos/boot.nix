@@ -24,6 +24,8 @@
         efiInstallAsRemovable = true; # I have an MSI motherboard...
         useOSProber = true;
         theme = hyperfluentGrubTheme;
+        gfxmodeEfi = "1920x1080x32,1920x1080,auto";
+        gfxpayloadEfi = "1920x1080";
       };
 
       # Use CachyOS kernel.
