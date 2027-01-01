@@ -5,7 +5,7 @@
     system.autoUpgrade = {
       enable = true;
       flake = "/etc/nixos";
-      dates = "00:00";
+      dates = "*-*-* 00/3:00:00";
       persistent = true;
       allowReboot = false;
       upgrade = false;
