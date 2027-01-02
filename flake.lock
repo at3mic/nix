@@ -807,11 +807,11 @@
         "plugins": "plugins"
       },
       "locked": {
-        "lastModified": 1798843836,
-        "narHash": "sha256-2lWzPWdy7+isMoH9+jkxsMUB9Y08n3EE2QEnYau8WjI=",
+        "lastModified": 1798909857,
+        "narHash": "sha256-rfjQb+cUrwYxuPoo+z3L3nDNfQijrZinILpR6bFdue4=",
         "owner": "sunbird-tools",
         "repo": "sunbird",
-        "rev": "34e46491975a7ec122094c57d69e1af26cee97f9",
+        "rev": "2d4491c43e16a91c071508201809c3a374f8047c",
         "type": "github"
       },
       "original": {
